@@ -64,7 +64,7 @@ def plot_bias_variance(grid: pd.DataFrame, out_path: Path) -> None:
         ax.set_title(f"min_samples_leaf = {int(float(leaf))}")
         ax.grid(alpha=0.3)
     axes[0][0].set_ylabel("ROC-AUC (5-fold stratified CV)")
-    axes[0][0].legend(loc="lower right", fontsize=8)
+    axes[0][0].legend(loc="upper left", fontsize=8)
     fig.suptitle(
         f"Bagging of decision trees: train vs CV score "
         f"(n_estimators={int(float(fixed[P_TREES]))}, max_samples={float(fixed[P_FRAC])})",
