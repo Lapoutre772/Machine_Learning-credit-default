@@ -37,3 +37,13 @@ Trapezoidal integration and Average Precision use different calculation methods.
 
 **Impact:**  
 For a constant classifier with a positive class prevalence of 20%, trapezoidal PR-AUC can reach 0.60, despite the model having no discriminative
+
+### Additional verification on the actual UCI dataset
+
+The Lab 5 execution on the actual dataset confirmed the misleading trapezoidal PR-AUC interpretation for the constant classifier:
+
+- ROC-AUC: 0.5000
+- Average Precision: 0.2212
+- Trapezoidal PR-AUC: 0.6106
+
+These results confirm the importance of distinguishing Average Precision from trapezoidal PR-AUC when evaluating an imbalanced classification problem.
