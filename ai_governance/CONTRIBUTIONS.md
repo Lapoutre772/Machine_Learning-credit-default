@@ -9,6 +9,17 @@
 | Noah | M3 – Preprocessing | Stratified train/test split, preprocessing pipeline, cross-validation and leakage prevention |
 | Malo | M4 – Baseline and Evaluation | DummyClassifier, logistic regression, performance metrics, confusion matrices and model comparison |
 
+### Lab 6 – Optimization, Ensembles, Evaluation & Final Delivery
+
+| Block / Deliverable | Owner | Scope |
+| :--- | :--- | :--- |
+| **Block A – Optimization (GridSearch)** | Malo | `GridSearchCV` on Logistic Regression and Decision Tree, bias/variance curve, CV scores CSV |
+| **Block B – Ensemble Models** | Maxence | `BaggingClassifier` (trees), soft `VotingClassifier`, optional `StackingClassifier`, CV scores CSV |
+| **Block C – Final Evaluation & Figures** | Noa | Single test-set evaluation (ROC-AUC, PR-AUC, Precision, Recall, F1), bootstrap 95% CIs, inference time, model size, interpretability table, 4 figures in `report/figures/` |
+| **Block D – Out-of-Course Algorithm** | Malo | `MLPClassifier` (justified by Yeh & Lien, 2009), CV scores and report description |
+| **Block E – Report & Presentation** | All | Report in English (Maxence: data/EDA/ensembles & assembly; Noa: preprocessing/final evaluation; Malo: baseline/optimization/MLP) + 6 slides in English (assembled by Noa) |
+| **AI Governance & Reproducibility** | All | `CONTRIBUTIONS.md` & `AI_AUDIT.md` (Noa), `PROMPT_LOG.md` (Malo), `requirements.txt` & clean-clone zip check (Maxence) |
+
 ## Shared Responsibilities
 
 | Deliverable | Coordinator |
