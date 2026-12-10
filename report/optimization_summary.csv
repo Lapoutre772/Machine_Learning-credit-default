@@ -1,0 +1,5 @@
+model,best_params,roc_auc_mean,roc_auc_std
+Always no default,{},0.5,0.0
+Balanced logistic L2,{},0.7296644123472772,0.015755339479074225
+Optimized logistic,"{""classifier__C"": 10.0, ""classifier__class_weight"": ""balanced"", ""classifier__l1_ratio"": 0.0, ""penalty_equivalent"": ""L2""}",0.729672836838986,0.01569770461454152
+Optimized decision tree,"{""classifier__criterion"": ""entropy"", ""classifier__max_depth"": 8, ""classifier__min_samples_leaf"": 100}",0.7660566040281575,0.011970346422198614
