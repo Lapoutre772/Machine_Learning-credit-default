@@ -1,0 +1,6 @@
+Model,TN,FP,FN,TP
+Logistic Regression (Baseline),4811,2198,705,1286
+Decision Tree (Tuned),6673,336,1291,700
+Bagging (Trees),5819,1190,836,1155
+Voting (Soft),5840,1169,868,1123
+MLP (Neural Net),6622,387,1237,754
