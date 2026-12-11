@@ -73,7 +73,7 @@ The student successfully executed the module on the actual UCI dataset using Pow
 
 The improvement in logistic regression is negligible compared with cross-validation variability. The decision tree achieves a higher cross-validation score, which remains to be confirmed on the held-out test dataset.
 
-### Entry – Noa (M3 Preprocessing & Block C Evaluation)
+### interaction 4 – Noa (M3 Preprocessing & Block C Evaluation)
 
 - **Vague prompt:** "Write Python code to preprocess the credit card default dataset and evaluate several machine learning models."
 - **Why it was insufficient:** No column schema, high risk of data leakage (fitting scaler before train/test split), default accuracy metric unsuitable for 22.12% class imbalance, and no uncertainty estimates.
