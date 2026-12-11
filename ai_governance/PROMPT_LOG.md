@@ -72,3 +72,10 @@ The student successfully executed the module on the actual UCI dataset using Pow
 - Optimized decision tree ROC-AUC: 0.766057.
 
 The improvement in logistic regression is negligible compared with cross-validation variability. The decision tree achieves a higher cross-validation score, which remains to be confirmed on the held-out test dataset.
+
+### Entry – Noa (M3 Preprocessing & Block C Evaluation)
+
+- **Vague prompt:** "Write Python code to preprocess the credit card default dataset and evaluate several machine learning models."
+- **Why it was insufficient:** No column schema, high risk of data leakage (fitting scaler before train/test split), default accuracy metric unsuitable for 22.12% class imbalance, and no uncertainty estimates.
+- **Constrained prompt:** "Write `src/evaluation.py` in English for the UCI Credit Card Default dataset (30,000 rows, 20 numeric + 3 categorical features, binary target `default` with 22.12% positives). Take a dict `{name: fitted_pipeline}` already trained on the 70% stratified train split (`random_state=0`) and evaluate each model once on the untouched 30% test set. Compute ROC-AUC, PR-AUC, Precision, Recall, F1, 95% percentile bootstrap CIs (1,000 resamples), inference time (`time.perf_counter`), and serialized size (`pickle.dumps`). Save the summary CSV and 4 PNG figures in `report/figures/`. Plan B: if a bootstrap resample contains only one class, skip it rather than crashing `roc_auc_score`."
+- **Outcome & verification:** Generated `src/evaluation.py`, validated locally on the baseline `LogisticRegression` pipeline (`ROC-AUC = 0.716 [0.703, 0.729]`, `PR-AUC = 0.502`), and verified that `X_test` is never used for fitting.
