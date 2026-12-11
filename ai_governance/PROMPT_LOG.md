@@ -27,7 +27,7 @@ The implementation was tested on synthetic data by the AI. Validation on the act
 ### Interaction 2 – Integration with Module 3
 
 **Context:**  
-The existing preprocessing module developed by Noah was provided to the AI to adapt Module 4 to the shared project architecture.
+The existing preprocessing module developed by Noa was provided to the AI to adapt Module 4 to the shared project architecture.
 
 **Interface constraints:**
 - Reuse `split_data()`.
@@ -79,3 +79,22 @@ The improvement in logistic regression is negligible compared with cross-validat
 - **Why it was insufficient:** No column schema, high risk of data leakage (fitting scaler before train/test split), default accuracy metric unsuitable for 22.12% class imbalance, and no uncertainty estimates.
 - **Constrained prompt:** "Write `src/evaluation.py` in English for the UCI Credit Card Default dataset (30,000 rows, 20 numeric + 3 categorical features, binary target `default` with 22.12% positives). Take a dict `{name: fitted_pipeline}` already trained on the 70% stratified train split (`random_state=0`) and evaluate each model once on the untouched 30% test set. Compute ROC-AUC, PR-AUC, Precision, Recall, F1, 95% percentile bootstrap CIs (1,000 resamples), inference time (`time.perf_counter`), and serialized size (`pickle.dumps`). Save the summary CSV and 4 PNG figures in `report/figures/`. Plan B: if a bootstrap resample contains only one class, skip it rather than crashing `roc_auc_score`."
 - **Outcome & verification:** Generated `src/evaluation.py`, validated locally on the baseline `LogisticRegression` pipeline (`ROC-AUC = 0.716 [0.703, 0.729]`, `PR-AUC = 0.502`), and verified that `X_test` is never used for fitting.
+
+
+### Interaction – Neural network implementation
+
+**Student:** Malo Grasmuck  
+**AI tool:** ChatGPT  
+**Date:** December 11, 2026
+
+**Task:** Implement an MLP classifier using the existing preprocessing pipeline and stratified cross-validation protocol.
+
+**AI contribution:** Generation of the initial Python implementation and assistance with interpreting the results and drafting the corresponding report section.
+
+**Human verification:** Execution on the actual UCI dataset, verification of the generated CSV files and comparison with the other models.
+
+**Verified results:**
+- ROC-AUC: 0.778751 ± 0.008437
+- Average Precision: 0.542084 ± 0.021618
+
+**Limitations:** Early stopping monitors accuracy rather than ROC-AUC. Independent test-set performance and probability calibration have not been evaluated at this stage.
