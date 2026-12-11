@@ -98,3 +98,38 @@ The improvement in logistic regression is negligible compared with cross-validat
 - Average Precision: 0.542084 ± 0.021618
 
 **Limitations:** Early stopping monitors accuracy rather than ROC-AUC. Independent test-set performance and probability calibration have not been evaluated at this stage.
+
+## Maxence – Block B (ensembles), final test-set evaluation and report
+
+**Student:** Maxence Batongue  
+**AI tool:** Claude (Anthropic)
+
+### Interaction 5 – Final test-set evaluation (December 11, 2026)
+
+**Prompt (translated from French, sent in chat):**  
+"But Noa's part [the final test-set evaluation], I can do it now. What is left to do?"
+
+**Context given to the AI:** read access to the group repository (src/, report/ tables), the cross-validation results of every block and the project brief. Constraints the code had to respect: the shared 70/30 split and preprocessing of `src/preprocessing.py`, hyperparameters taken from the cross-validation results only, the test set evaluated once, and the functions of `src/evaluation.py` reused.
+
+**AI contribution:** `src/final_evaluation.py`, which rebuilds the five selected models, fits them on the training set and evaluates them once on the test set (bootstrap 95% CIs with 1,000 resamples, confusion matrices, inference time, model size, figures).
+
+**Verification:**
+- Every hyperparameter checked against the cross-validation outputs: tree with entropy, depth 8 and 100 clients per leaf (best of 36); bagging with no depth limit, 30 per leaf, 150 trees and 50% of the data (best of 24); baseline with C = 1.0 and balanced weights.
+- Executed locally on the real UCI data: every confusion matrix sums to 9,000 clients with 1,991 defaulters (22.1%).
+- Test ROC-AUC is 0.007 to 0.013 below the cross-validated value for every model and the ranking is unchanged, as expected after selection on the same folds; no sign of leakage.
+
+**Results (test set):** bagging 0.777 [0.764, 0.789], MLP 0.766 [0.752, 0.778], voting 0.763 [0.751, 0.776], tuned tree 0.753 [0.740, 0.766], balanced baseline 0.717 [0.703, 0.730].
+
+### Interaction 6 – Meaning of the repayment status PAY_0 (December 11, 2026)
+
+**Prompt (translated from French):**  
+"But at 0 it is the number of people who did not repay their credit at the end of the month; the bars for the following months measure what, concretely?"
+
+**AI contribution:** explanation of the coding of `PAY_0` (-1 = paid duly, k >= 1 = k months of delay) and of the bars of the EDA figure (default rate of each group, with its size n).
+
+**Verification:** my own reading of the value 0 was wrong. The UCI documentation only defines -1 and 1 to 9; the values -2 and 0 are not documented. The report therefore states that their usual reading ("no consumption", "revolving credit") is not verified, and `PAY_0` is kept as a numeric variable.
+
+### Interaction 7 – Other AI use (declaration)
+
+- **Claude (Anthropic):** drafting and formatting of the report (LaTeX and Word versions) from our results. Prompt that started the final update (translated): "Send me the report with the updates, but first let's do a git pull of the project so that you have all the information." Every number in the report was checked against the CSV files produced by our code (`report/m4`, `report/lab6`, `report/tables`, `report/mlp`, `report/test_evaluation_results.csv`).
+- **Gamma:** layout of the presentation slides from our own content.

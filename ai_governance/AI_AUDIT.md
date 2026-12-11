@@ -70,3 +70,39 @@ All local `python.exe` binaries were enumerated via PowerShell (`Get-ChildItem`)
 
 **Verification:**  
 Running `src.preprocessing` with the Anaconda interpreter executed cleanly, produced the stratified 70/30 split (`X_train=(21000, 23)`, `X_test=(9000, 23)`, default rate `0.2212` on both sets), and passed all anti-leakage assertions.
+
+## Block B, final evaluation and report
+
+**Student:** Maxence  
+**AI tool:** Claude (Anthropic)
+
+### Issue 4 – Wrong baseline used in a test-set comparison
+
+**Identified error:**  
+While drafting the report, the AI wrote that the baseline test ROC-AUC (0.716) was consistent with the cross-validated score of the balanced baseline (0.730).
+
+**Root cause:**  
+The standalone test in `src/evaluation.py` fits `LogisticRegression(max_iter=1000)` without class weights, so 0.716 was not the balanced baseline. Its precision and recall (0.729 / 0.243) were completely different from those of the balanced baseline in cross-validation (0.374 / 0.656).
+
+**Impact:**  
+The report would have compared two different models and presented the comparison as a check of generalisation.
+
+**Correction:**  
+The claim was removed and `src/final_evaluation.py` evaluates the actual balanced baseline (`build_models()` of `src/baseline.py`).
+
+**Verification:**  
+Balanced baseline on the test set: ROC-AUC 0.717 [0.703, 0.730], precision 0.369, recall 0.646. The two ROC-AUC values are close by coincidence; the operating points are completely different.
+
+### Issue 5 – Overfitting numbers attributed to the wrong model
+
+**Identified error:**  
+A slide draft written with the AI stated that "a single deep tree" reaches about 0.96 ROC-AUC on the training folds and 0.78 in validation.
+
+**Root cause:**  
+These numbers belong to the bagging with 5 samples per leaf and no depth limit (train 0.957, validation 0.777, `report/tables/bagging_grid_results.csv`). The tuned single tree has a train-validation gap of at most 0.051 (`report/lab6`).
+
+**Correction:**  
+The slide and the report were corrected; the overfitting discussion uses the bagging grid table (Table 5 of the report).
+
+**Verification:**  
+Values re-read in `bagging_grid_results.csv` and in the Lab 6 tree-depth outputs.
