@@ -27,26 +27,27 @@ if not X_train.index.equals(y_train.index):
 **Verification:**  
 The issue was reproduced on synthetic data by reversing the target vector. The corrected implementation rejects misaligned inputs. Independent student verification remains pending.
 
-### Issue 2 – Misleading Precision-Recall AUC interpretation
+### Issue 2 – Misleading trapezoidal Precision-Recall AUC
 
 **Identified error:**  
-The initial AI-generated report did not explain the limitations of trapezoidal PR-AUC for a constant classifier.
+The initial AI-generated implementation did not distinguish the interpretation of trapezoidal PR-AUC from Average Precision.
 
 **Root cause:**  
-Trapezoidal integration and Average Precision use different calculation methods.
+Trapezoidal integration uses linear interpolation between precision-recall points, which can produce misleading results for a constant classifier.
 
 **Impact:**  
-For a constant classifier with a positive class prevalence of 20%, trapezoidal PR-AUC can reach 0.60, despite the model having no discriminative
+The constant classifier appears to perform well despite having no discriminative ability.
 
-### Additional verification on the actual UCI dataset
+**Correction:**  
+Average Precision is used as the primary Precision-Recall summary metric. Trapezoidal PR-AUC is reported separately.
 
-The Lab 5 execution on the actual dataset confirmed the misleading trapezoidal PR-AUC interpretation for the constant classifier:
-
+**Verification on the actual UCI dataset:**
+- Positive class prevalence: 0.2212
 - ROC-AUC: 0.5000
 - Average Precision: 0.2212
 - Trapezoidal PR-AUC: 0.6106
 
-These results confirm the importance of distinguishing Average Precision from trapezoidal PR-AUC when evaluating an imbalanced classification problem.
+These results confirm that trapezoidal PR-AUC can overstate the apparent performance of the constant classifier.
 
 ## M3 – Preprocessing and Local Reproducibility
 
